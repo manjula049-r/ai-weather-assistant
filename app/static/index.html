@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Weather Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>🌤️ AI Weather Assistant</h1>
+    <p class="subtitle">Ask anything about the weather, in plain English.</p>
+
+    <!-- Unit toggle -->
+    <div class="unit-toggle">
+      <button id="btn-celsius" class="unit active">°C</button>
+      <button id="btn-fahrenheit" class="unit">°F</button>
+    </div>
+
+    <!-- Search box -->
+    <form id="ask-form">
+      <input
+        id="question"
+        type="text"
+        placeholder='e.g. "Will it rain tomorrow in Boston?"'
+        autocomplete="off"
+      />
+      <button type="submit">Ask</button>
+    </form>
+
+    <!-- Ambiguous city picker (hidden until needed) -->
+    <div id="city-picker" class="card hidden">
+      <h2>Which city did you mean?</h2>
+      <div id="city-options"></div>
+    </div>
+
+    <!-- Weather result (hidden until we have data) -->
+    <section id="result" class="hidden">
+      <h2 id="location-title"></h2>
+
+      <div class="card" id="current-card">
+        <h3>Today</h3>
+        <p id="current-description" class="big-description"></p>
+        <div class="metrics">
+          <div class="metric"><span id="m-temp"></span><label>Temperature</label></div>
+          <div class="metric"><span id="m-feels"></span><label>Feels like</label></div>
+          <div class="metric"><span id="m-humidity"></span><label>Humidity</label></div>
+          <div class="metric"><span id="m-wind"></span><label>Wind</label></div>
+          <div class="metric"><span id="m-rain"></span><label>Rain chance</label></div>
+        </div>
+      </div>
+
+      <h3>7-Day Forecast</h3>
+      <div id="forecast" class="forecast"></div>
+    </section>
+
+    <!-- Messages (not found / help / errors) -->
+    <div id="message" class="card hidden"></div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

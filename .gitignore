@@ -1,0 +1,6 @@
+# Never upload these to GitHub - the .env file contains your secret API key!
+.env
+
+# Python temporary files
+__pycache__/
+*.pyc
