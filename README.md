@@ -69,42 +69,27 @@ uvicorn app.main:app --reload
 ### 6. Open the website
 Go to [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 
-## How to put it online (Railway — free plan)
+## How to put it online (Render — free plan)
 
-This gives you a public link like `https://your-app.up.railway.app` that anyone can open.
+This gives you a public link like `https://your-app.onrender.com` that anyone can open.
 
-### 1. Create the two accounts (both free)
-- [GitHub](https://github.com) — stores the code online
-- [Railway](https://railway.app) — hosts the app (sign in **with GitHub**)
-
-### 2. Put the code on GitHub
-- Create a new **empty** repository on GitHub (do NOT let it add a README — we have one).
-- In a terminal opened inside this project folder, run:
-  ```
-  git init
-  git add .
-  git commit -m "Weather assistant"
-  git branch -M main
-  git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
-  git push -u origin main
-  ```
-- The `.gitignore` file makes sure your secret `.env` file is **never** uploaded.
-
-### 3. Deploy on Railway
-1. On Railway, click **New Project → Deploy from GitHub repo** and pick your repo.
-2. Once it builds, open your service → **Variables** tab and add:
+1. Sign in at [Render](https://render.com) **with GitHub**.
+2. **New + → Web Service** → connect the `ai-weather-assistant` repository.
+3. Keep the autofilled settings, pick the **Free** plan, and add these environment variables:
    - `LLM_API_KEY` = your OpenRouter key (same one from `.env`)
    - `LLM_BASE_URL` = `https://openrouter.ai/api/v1`
-   - `LLM_MODEL` = `meta-llama/llama-3.3-70b-instruct:free`
-3. Go to **Settings → Networking → Generate Domain** to get your public HTTPS link.
+   - `LLM_MODEL` = your chosen model (e.g. `nvidia/nemotron-3.5-lightning:free`)
+4. Click **Deploy Web Service**. Render builds and hosts it; your link appears on the service page.
 
-> The `Procfile` file tells Railway how to start the app. Railway sets the port
-> automatically, so no other configuration is needed.
+> The `Procfile` file tells Render how to start the app, and Render sets the
+> port automatically, so no other configuration is needed.
 
 ## Status
 
 - [x] Project structure
 - [x] Backend & frontend code
-- [x] Prepared for Railway deployment (Procfile + .gitignore)
-- [ ] Upload code to GitHub
-- [ ] Deploy on Railway & get public link
+- [x] Prepared for deployment (Procfile + .gitignore)
+- [x] Code on GitHub: https://github.com/manjula049-r/ai-weather-assistant
+- [x] **Deployed & live:** https://ai-weather-assistant-s1qp.onrender.com
+  (hosted free on Render; the free instance sleeps when idle, so the very
+  first visit after a break may take up to ~1 minute to load)
